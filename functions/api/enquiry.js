@@ -134,10 +134,14 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch (error) {
-    console.error("Enquiry API error:", String(error));
+    console.error("Enquiry API error:", error);
+
     return json({
       success: false,
-      message: "Something went wrong. Please try again."
+      message: "Database connection failed.",
+      debug_code: error instanceof TypeError
+        ? "TYPE_ERROR"
+        : "UNKNOWN_ERROR"
     }, 500);
   }
 }
