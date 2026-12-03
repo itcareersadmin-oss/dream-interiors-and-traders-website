@@ -10,100 +10,60 @@ const json = (data, status = 200) =>
 
 export async function onRequestPost({ request, env }) {
   try {
-    // 1. Check environment variables
     if (
       typeof env.SUPABASE_URL !== "string" ||
-      typeof env.SUPABASE_SECRET_KEY !== "string"
+      typeof env.SUPABASE_SECRET_KEY !== "string" ||
+      typeof env.TURNSTILE_SECRET_KEY !== "string"
     ) {
-      console.error("Missing Supabase configuration");
-      return json({
-        success: false,
-        message: "Database service is not configured."
-      }, 503);
+      console.error("Missing backend configuration");
+      return json({ success: false, message: "Enquiry service is not configured." }, 503);
     }
 
-    // 2. Clean configuration values
     const supabaseUrl = env.SUPABASE_URL.trim().replace(/\/+$/, "");
+    const supabaseKey = env.SUPABASE_SECRET_KEY.replace(/\s+/g, "").trim();
+    const turnstileSecret = env.TURNSTILE_SECRET_KEY.trim();
 
-    // Remove accidental whitespace and line breaks
-    const supabaseKey = env.SUPABASE_SECRET_KEY
-      .replace(/\s+/g, "")
-      .trim();
-
-    // Do not log or return the secret key
-    if (!supabaseKey || !supabaseUrl) {
-      console.error("Empty Supabase configuration");
-      return json({
-        success: false,
-        message: "Database configuration is incomplete."
-      }, 503);
+    if (!supabaseUrl || !supabaseKey || !turnstileSecret) {
+      console.error("Empty backend configuration");
+      return json({ success: false, message: "Enquiry service configuration is incomplete." }, 503);
     }
-
-    // Validate the database URL
-    let projectUrl;
 
     try {
-      projectUrl = new URL(supabaseUrl);
-
+      const projectUrl = new URL(supabaseUrl);
       if (
         projectUrl.protocol !== "https:" ||
         projectUrl.username ||
         projectUrl.password ||
         !projectUrl.hostname.endsWith(".supabase.co")
-      ) {
-        throw new Error("Invalid Supabase URL");
-      }
+      ) throw new Error("Invalid Supabase URL");
     } catch {
-      console.error("Invalid Supabase project URL");
-      return json({
-        success: false,
-        message: "Database URL configuration is invalid."
-      }, 503);
+      return json({ success: false, message: "Database URL configuration is invalid." }, 503);
     }
 
-    // Validate secret key before creating HTTP headers
     if (
       !/^[\x21-\x7E]+$/.test(supabaseKey) ||
-      !(
-        supabaseKey.startsWith("sb_secret_") ||
-        supabaseKey.startsWith("eyJ")
-      )
+      !(supabaseKey.startsWith("sb_secret_") || supabaseKey.startsWith("eyJ"))
     ) {
-      console.error("Invalid Supabase key format");
-      return json({
-        success: false,
-        message: "Database API key configuration is invalid."
-      }, 503);
+      return json({ success: false, message: "Database API key configuration is invalid." }, 503);
     }
 
-    // 3. Check request origin
+    const requestUrl = new URL(request.url);
     const origin = request.headers.get("Origin");
 
-    if (origin && origin !== new URL(request.url).origin) {
-      return json({
-        success: false,
-        message: "Request not allowed."
-      }, 403);
+    if (origin && origin !== requestUrl.origin) {
+      return json({ success: false, message: "Request not allowed." }, 403);
     }
 
-    // 4. Verify JSON content type
     const contentType = request.headers.get("Content-Type") || "";
 
     if (!contentType.toLowerCase().includes("application/json")) {
-      return json({
-        success: false,
-        message: "JSON data required."
-      }, 415);
+      return json({ success: false, message: "JSON data required." }, 415);
     }
 
-    // 5. Read form data
     const raw = await request.text();
 
     if (raw.length > 10000) {
-      return json({
-        success: false,
-        message: "Request too large."
-      }, 413);
+      return json({ success: false, message: "Request too large." }, 413);
     }
 
     let data;
@@ -111,29 +71,19 @@ export async function onRequestPost({ request, env }) {
     try {
       data = JSON.parse(raw);
     } catch {
-      return json({
-        success: false,
-        message: "Invalid JSON."
-      }, 400);
+      return json({ success: false, message: "Invalid JSON." }, 400);
     }
 
-    if (
-      !data ||
-      typeof data !== "object" ||
-      Array.isArray(data)
-    ) {
-      return json({
-        success: false,
-        message: "Invalid form data."
-      }, 400);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return json({ success: false, message: "Invalid form data." }, 400);
     }
 
-    // Optional honeypot spam check
+    // Honeypot spam check
     if (data.website) {
       return json({ success: true });
     }
 
-    // 6. Clean customer details
+    // Clean customer details
     const clean = (value, limit) =>
       typeof value === "string"
         ? value.trim().slice(0, limit)
@@ -148,7 +98,7 @@ export async function onRequestPost({ request, env }) {
     const source = clean(data.source, 100);
     const page = clean(data.page, 500);
 
-    // 7. Validate required details
+    // Validate customer details
     const digits = mobile.replace(/\D/g, "");
 
     if (
@@ -172,7 +122,78 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
-    // 8. Prepare database record
+    // Get Turnstile token from frontend
+    const turnstileToken = clean(
+      data.turnstileToken ||
+      data["cf-turnstile-response"],
+      2048
+    );
+
+    if (!turnstileToken) {
+      return json({
+        success: false,
+        message: "Please complete the security verification."
+      }, 400);
+    }
+
+    // Verify Turnstile token
+    const verifyBody = new FormData();
+
+    verifyBody.append("secret", turnstileSecret);
+    verifyBody.append("response", turnstileToken);
+
+    const visitorIp = request.headers.get("CF-Connecting-IP");
+
+    if (visitorIp) {
+      verifyBody.append("remoteip", visitorIp);
+    }
+
+    let verification;
+
+    try {
+      const verifyResponse = await fetch(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {
+          method: "POST",
+          body: verifyBody,
+          signal: AbortSignal.timeout(8000)
+        }
+      );
+
+      if (!verifyResponse.ok) {
+        throw new Error("Turnstile verification unavailable");
+      }
+
+      verification = await verifyResponse.json();
+
+    } catch (error) {
+      console.error(
+        "Turnstile request failed:",
+        error.name
+      );
+
+      return json({
+        success: false,
+        message: "Security verification is temporarily unavailable. Please try again."
+      }, 503);
+    }
+
+    // Reject invalid, expired, reused or wrong-host tokens
+    if (
+      verification?.success !== true ||
+      typeof verification.hostname !== "string" ||
+      verification.hostname.toLowerCase() !==
+        requestUrl.hostname.toLowerCase()
+    ) {
+      console.warn("Turnstile verification rejected");
+
+      return json({
+        success: false,
+        message: "Security verification failed. Please try again."
+      }, 403);
+    }
+
+    // Prepare Supabase database record
     const enquiry = {
       name,
       mobile,
@@ -185,11 +206,9 @@ export async function onRequestPost({ request, env }) {
       status: "New"
     };
 
-    // 9. Supabase REST API URL
     const apiUrl =
       supabaseUrl + "/rest/v1/customer_enquiries";
 
-    // 10. Prepare valid HTTP headers
     let headers;
 
     try {
@@ -200,7 +219,10 @@ export async function onRequestPost({ request, env }) {
       headers.set("Prefer", "return=minimal");
 
     } catch (error) {
-      console.error("Invalid API request headers", error.name);
+      console.error(
+        "Invalid API request headers",
+        error.name
+      );
 
       return json({
         success: false,
@@ -208,7 +230,7 @@ export async function onRequestPost({ request, env }) {
       }, 503);
     }
 
-    // 11. Save enquiry to Supabase
+    // Save customer enquiry to Supabase
     let result;
 
     try {
@@ -232,7 +254,6 @@ export async function onRequestPost({ request, env }) {
       }, 502);
     }
 
-    // 12. Handle database errors
     if (!result.ok) {
       console.error(
         "Supabase insert failed. HTTP status:",
@@ -245,7 +266,7 @@ export async function onRequestPost({ request, env }) {
       }, 502);
     }
 
-    // 13. Return success
+    // Success
     return json({
       success: true,
       message: "Enquiry saved successfully."
