@@ -157,6 +157,101 @@
  .module-chip svg{width:24px;height:24px;}
 }
 
+
+/* FINAL APPROVED COMPOSITION — stable, fully interactive DOM. Desktop / laptop / mobile. */
+@media (min-width: 901px) {
+ .real-login { min-height:100svh; }
+ .real-login .scene { background-position:center center; }
+ .real-login .scene-shade { background:linear-gradient(90deg,rgba(7,24,27,.45) 0%,rgba(4,27,34,.25) 42%,rgba(4,25,36,.02) 69%,transparent 80%); }
+ .login-layout { width:100%;height:100svh;min-height:720px;max-width:none;margin:0;display:block;position:relative;padding:0; }
+ .login-brand {position:absolute;top:clamp(29px,4.5vh,45px);left:clamp(54px,4.3vw,82px);margin:0;z-index:3;}
+ .login-brand img {display:block;width:clamp(355px,22vw,390px);max-width:none;height:auto;object-fit:contain;filter:none;}
+ .marketing {position:absolute;left:clamp(70px,4.85vw,98px);top:50.2%;transform:none;margin:0;padding:0;width:min(53vw,830px);max-width:none;color:white;}
+ .marketing h1 {font-size:clamp(40px,3.15vw,58px);line-height:1.09;margin:0 0 12px;letter-spacing:-.035em;font-weight:770;white-space:normal;}
+ .marketing p {font-size:clamp(17px,1.48vw,25px);line-height:1.42;white-space:normal;margin:0 0 21px;}
+ .blue-rule {width:100px;height:6px;margin:0 0 27px;}
+ .module-row{display:flex;flex-wrap:nowrap;gap:clamp(10px,1vw,17px);}
+ .module-chip {width:clamp(96px,7vw,118px);height:clamp(99px,7.1vw,119px);font-size:clamp(12px,.94vw,15px);flex:0 0 auto;padding:10px 4px;gap:10px;border-radius:17px;}
+ .module-chip svg{height:35px;width:35px;}
+ .auth-card {position:absolute;top:54%;right:clamp(52px,4.75vw,91px);transform:translateY(-50%);grid-row:auto;grid-column:auto;margin:0;width:clamp(500px,33.7vw,570px);max-width:none;min-width:0;min-height:620px;padding:41px 48px 76px;border-radius:34px;box-shadow:0 21px 55px rgba(5,39,61,.23);}
+ .auth-lock {width:88px;height:88px;border-radius:25px;margin:0 auto 23px;}
+ .auth-lock svg{width:46px;height:46px;}
+ .auth-card h2{font-size:clamp(38px,2.55vw,44px);margin:0 0 13px;}
+ .auth-subtitle{font-size:16px;margin:0 0 32px;line-height:1.55;}
+ .auth-form{gap:18px;}
+ .auth-field{min-height:60px;padding:0 16px;border-radius:15px;}
+ .auth-field input{font-size:16px;}
+ .auth-options{font-size:14px;margin:2px 0 10px;}
+ .forgot-link{font-size:14px;}
+ .auth-submit{min-height:62px;font-size:19px;}
+ .auth-wave{height:55px;}
+}
+@media (min-width:901px) and (max-width:1350px) {
+ .login-layout{min-height:700px;}
+ .login-brand{left:22px;top:18px;}
+ .login-brand img{width:clamp(310px,27vw,385px);}
+ .marketing{left:clamp(35px,4vw,60px);width:52vw;top:49%;}
+ .marketing h1{font-size:clamp(34px,3.05vw,44px);}
+ .marketing p{font-size:clamp(16px,1.45vw,19px);}
+ .module-row{gap:8px;}
+ .module-chip{width:clamp(75px,7.0vw,99px);height:94px;font-size:11px;gap:7px;}
+ .module-chip svg{width:29px;height:29px;}
+ .auth-card{right:clamp(20px,3vw,42px);width:clamp(395px,37.5vw,500px);min-height:560px;padding:31px 30px 67px;}
+ .auth-lock{width:73px;height:73px;margin-bottom:17px;}
+ .auth-lock svg{width:39px;height:39px;}
+ .auth-card h2{font-size:36px;}
+ .auth-subtitle{font-size:14px;margin-bottom:24px;}
+ .auth-form{gap:14px;}
+ .auth-field{min-height:54px;}
+ .auth-options{margin:0 0 5px;font-size:13px;}
+ .auth-submit{min-height:55px;font-size:17px;}
+}
+@media (min-width:901px) and (max-height:750px) {
+ .login-layout{min-height:660px;}
+ .marketing{top:46%;}
+ .auth-card{min-height:550px;padding-top:24px;padding-bottom:61px;}
+ .auth-lock{width:65px;height:65px;margin-bottom:15px;}
+ .auth-lock svg{width:35px;height:35px;}
+ .auth-card h2{font-size:34px;}
+ .auth-subtitle{margin-bottom:18px;font-size:14px;}
+ .auth-form{gap:13px;}
+ .auth-field{min-height:53px;}
+ .auth-options{margin:0 0 3px;}
+ .auth-submit{min-height:53px;}
+}
+@media (max-width:900px) {
+ .real-login{min-height:100svh;}
+ .login-layout{display:flex;flex-direction:column;align-items:center;gap:24px;min-height:100svh;padding:15px 18px 35px;}
+ .login-brand{position:static;align-self:flex-start;width:100%;margin:0;}
+ .login-brand img{width:min(92vw,400px);height:auto;max-width:none;filter:none;}
+ .auth-card{position:relative;order:2;align-self:center;transform:none;width:min(100%,520px);min-height:0;margin:0;padding:28px 27px 62px;border-radius:26px;}
+ .marketing{position:relative;order:1;transform:none;top:auto;left:auto;margin:9px auto 0;width:100%;max-width:630px;padding:0 5px;align-self:center;}
+ .marketing h1{font-size:clamp(30px,6vw,43px);line-height:1.12;margin-bottom:10px;}
+ .marketing p{font-size:clamp(14px,2.8vw,18px);margin-bottom:14px;}
+ .blue-rule{margin-bottom:16px;height:5px;}
+ .module-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;}
+ .module-chip{width:100%;height:clamp(68px,12vw,88px);min-width:0;font-size:clamp(9px,1.75vw,12px);padding:6px 2px;gap:5px;}
+ .module-chip svg{width:clamp(22px,4vw,30px);height:clamp(22px,4vw,30px);}
+ .auth-card h2{font-size:clamp(30px,5vw,37px);}
+}
+@media (max-width:520px) {
+ .login-layout{padding:10px 12px 26px;gap:17px;}
+ .login-brand img{width:min(92vw,345px);}
+ .marketing{margin-top:0;}
+ .marketing h1{font-size:clamp(28px,7vw,35px);}
+ .module-chip{height:69px;font-size:8.5px;gap:6px;border-radius:10px;}
+ .module-chip svg{width:23px;height:23px;}
+ .auth-card{padding:24px 20px 56px;}
+ .auth-lock{width:64px;height:64px;}
+ .auth-lock svg{width:34px;height:34px;}
+ .auth-subtitle{margin-bottom:22px;}
+ .auth-form{gap:13px;}
+ .auth-field{min-height:53px;}
+ .auth-options{gap:6px;font-size:11px;}
+ .forgot-link{font-size:11px;}
+ .auth-submit{min-height:54px;font-size:17px;}
+}
+
 </style>
 </head>
 <body>
