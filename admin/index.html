@@ -21,73 +21,94 @@
 .sidebar .side-brand{display:block}
 .sidebar .brand-logo{width:100%;max-width:208px;background:#fff;border-radius:10px;padding:7px}
 @media(max-width:900px){.brand-logo{width:min(290px,75vw)}.hero-panel{min-height:190px}.login-main{padding:24px 16px}.login-card{padding:28px 24px}}
-</style>
-<style>
-/* Final image is the chosen, unredesigned second concept. The real, accessible
-   form fields are precisely aligned over the printed placeholders and button. */
-.final-login-shell{min-height:100svh;display:flex;justify-content:center;align-items:center;background:#cbdfe9}
-.login-stage{position:relative;width:min(100vw,calc(100svh * 1672 / 941));aspect-ratio:1672 / 941;isolation:isolate;overflow:hidden;background:#dcecf6}
-.login-art{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
-.art-login-form{position:absolute;inset:0;margin:0;pointer-events:none}
-.art-login-form button,.art-login-form input{pointer-events:auto}
-.art-field{position:absolute;left:68.35%;width:21.65%;height:5.45%;padding:0 1.2%;border:0;background:#fff;color:#112f4d;font-size:clamp(11px,1.12vw,19px);outline-offset:0;border-radius:5px;min-height:0}
-.art-field::placeholder{color:#627084}
-.art-field:focus{outline:2px solid #0d72ba}
-.art-email{top:48.76%}.art-password{top:57.77%}
-.art-email-label,.art-password-label{display:none}
-.art-eye{position:absolute;left:89.4%;top:57.4%;width:2.8%;height:6%;opacity:0;background:transparent;border:0;font-size:1.2em}
-.art-remember{position:absolute;left:64.32%;top:66.62%;width:2%;height:2.8%;pointer-events:auto;cursor:pointer}
-.art-remember input{width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.art-remember:has(input:checked)::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#073a6a;font-size:clamp(11px,1.6vw,21px);pointer-events:none}
-.art-remember span{display:none}
-.art-forgot{position:absolute;left:83.2%;top:66.4%;height:3.5%;width:9.3%;border:0;opacity:0;background:transparent;cursor:pointer}
-.art-submit{position:absolute;left:64.35%;top:72.5%;height:6.4%;width:27.6%;border:0;border-radius:11px;background:transparent;cursor:pointer;color:transparent}
-.art-submit:focus-visible,.art-forgot:focus-visible,.art-eye:focus-visible{outline:3px solid #22a7ee;outline-offset:2px;opacity:1}
-.art-submit:disabled{cursor:wait;opacity:.65;background:#ffffff55}
-.art-message{position:absolute;top:80.8%;left:64.3%;width:27.7%;max-height:12%;overflow:auto;font-size:clamp(11px,.85vw,13px);pointer-events:auto}
-.art-message.error,.art-message.success{margin:0;padding:7px 10px;line-height:1.3}
-.mobile-login-heading{display:none}
-@media(max-width:700px){
- .final-login-shell{min-height:100svh;background:linear-gradient(#ddecf6cc,#eaf3facc),url('./login-final.webp') left center / auto 100% no-repeat;align-items:center;padding:18px}
- .login-stage{width:100%;aspect-ratio:auto;overflow:visible;background:none;min-height:0}
- .login-art{display:none}
- .art-login-form{position:relative;display:flex;flex-direction:column;inset:auto;pointer-events:auto;width:100%;background:#fff;border-radius:23px;box-shadow:0 18px 58px #07365a29;padding:26px 22px 24px;gap:10px}
- .mobile-login-heading{display:block;text-align:center}
- .mobile-login-heading img{display:block;width:min(80%,260px);height:auto;margin:0 auto 22px}
- .mobile-lock{display:none}
- .mobile-login-heading h1{font-size:30px;color:#07375e;letter-spacing:-.04em;margin:0 0 8px}
- .mobile-login-heading p{font-size:13px;color:#62758b;line-height:1.5;margin:0 0 12px}
- .art-field-label{display:block;font-size:13px;font-weight:700;color:#203f5d;margin-top:6px}
- .art-field{position:static;width:100%;height:49px;font-size:15px;border:1px solid #d6e0e9;border-radius:10px;padding:12px 14px;flex:none}
- .art-eye{position:absolute;left:auto;right:32px;top:unset;bottom:163px;width:36px;height:36px;opacity:1;font-size:16px;color:#708096;display:none}
- .art-remember{position:static;width:auto;height:auto;display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#516881}
- .art-remember input{width:16px;height:16px;opacity:1;accent-color:#0a3563}
- .art-remember span{display:inline}
- .art-remember:has(input:checked)::after{display:none}
- .art-forgot{position:static;opacity:1;width:auto;height:auto;align-self:flex-end;padding:0;margin-top:-27px;background:none;color:#006be0;font-size:13px;font-weight:600}
- .art-submit{position:static;width:100%;height:50px;min-height:50px;background:#073a69;border-radius:11px;color:#fff;font-size:16px;font-weight:700;margin-top:19px}
- .art-submit:hover{background:#0b528a}
- .art-message{position:static;width:100%;max-height:none}
-}
+
+/* True DOM-based login. The background contains NO logo, words, cards, icons or form fields. */
+.real-login{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:#80b4db}
+.real-login .scene{position:absolute;inset:0;z-index:-2;background:url('./villa-background.webp') center 48%/cover no-repeat}
+.real-login .scene-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,23,29,.42) 0%,rgba(6,29,38,.30) 37%,rgba(4,20,29,.10) 57%,transparent 68%);pointer-events:none}
+.login-layout{min-height:100svh;max-width:1920px;margin:0 auto;position:relative;display:grid;grid-template-columns:minmax(0,58%) minmax(390px,42%);grid-template-rows:auto 1fr;column-gap:0;align-items:center;padding:clamp(24px,2.6vw,52px) clamp(26px,4.8vw,92px) clamp(28px,4vw,70px)}
+.login-brand{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;z-index:1}
+.login-brand img{display:block;width:clamp(250px,21vw,365px);height:auto;object-fit:contain;filter:drop-shadow(0 1px 3px #ffffff55)}
+.marketing{grid-column:1;grid-row:2;align-self:center;max-width:750px;padding:0 clamp(10px,2vw,34px) 0 0;margin-top:clamp(65px,11vh,160px);color:white;text-shadow:0 2px 15px rgba(0,0,0,.48)}
+.marketing h1{font-size:clamp(32px,3.1vw,57px);letter-spacing:-.04em;line-height:1.05;font-weight:770;margin:0 0 12px;white-space:nowrap}
+.marketing p{font-size:clamp(15px,1.5vw,25px);line-height:1.4;margin:0 0 18px;font-weight:480;white-space:nowrap}
+.blue-rule{width:98px;height:6px;border-radius:99px;background:#00a9e8;margin:0 0 24px;box-shadow:0 2px 5px #001b25}
+.module-row{display:flex;gap:clamp(7px,.9vw,15px);flex-wrap:nowrap}
+.module-chip{width:clamp(84px,6.7vw,115px);height:clamp(84px,6.5vw,112px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#17273592;border:1px solid #ffffff5c;box-shadow:0 6px 20px #0a17272f,inset 0 1px 0 #ffffff25;backdrop-filter:blur(6px);border-radius:17px;font-size:clamp(11px,.94vw,15px);font-weight:700;text-align:center;color:#fff;flex-shrink:0}
+.module-chip svg{width:35px;height:35px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #001b28a0)}
+.auth-card{grid-column:2;grid-row:2;align-self:center;justify-self:end;position:relative;overflow:hidden;background:#fffffff5;backdrop-filter:blur(11px);border-radius:34px;padding:clamp(26px,3vw,53px) clamp(25px,3.3vw,57px) clamp(52px,5.3vw,89px);box-shadow:0 16px 45px #082b4436;border:1px solid #ffffffd1;width:min(100%,570px);min-width:0;text-align:center;isolation:isolate;margin-top:clamp(-90px,-8vh,-30px)}
+.auth-lock{height:88px;width:88px;border-radius:24px;background:#e1effb;display:grid;place-items:center;margin:0 auto 21px}
+.auth-lock svg{width:46px;height:46px;fill:none;stroke:#0977e8;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.auth-card h2{font-size:clamp(29px,2.45vw,44px);letter-spacing:-.04em;color:#0b3560;margin:0 0 12px;line-height:1.15;font-weight:780}
+.auth-subtitle{color:#53667e;line-height:1.5;font-size:clamp(13px,1vw,17px);margin:0 0 32px}
+.auth-form{position:relative;z-index:1;display:flex;flex-direction:column;gap:17px}
+.auth-field{border:1px solid #d4dde9;background:#fff;border-radius:15px;display:flex;align-items:center;gap:13px;min-height:61px;padding:0 16px;transition:border .17s,box-shadow .17s}
+.auth-field:focus-within{border-color:#117ab9;box-shadow:0 0 0 3px #4abce31e}
+.auth-field svg{width:23px;height:23px;flex:none;fill:none;stroke:#607185;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.auth-field input{min-width:0;flex:1;border:0;outline:0;padding:16px 0;background:transparent;color:#112f4d;font-size:16px;height:auto;width:100%}
+.auth-field input::placeholder{color:#69798b;opacity:1}
+.eye-toggle{background:none;border:0;color:#607185;display:grid;place-items:center;padding:7px;margin-right:-8px;border-radius:8px}
+.eye-toggle svg{width:24px;height:24px}
+.auth-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 9px;color:#52647a;font-size:14px}
+.remember{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
+.remember input{width:17px;height:17px;accent-color:#0a3563;cursor:pointer}
+.forgot-link{border:0;background:transparent;color:#086ee1;font-size:14px;font-weight:650;white-space:nowrap;padding:6px;cursor:pointer}
+.forgot-link:hover{text-decoration:underline}
+.auth-submit{min-height:61px;display:flex;align-items:center;justify-content:center;gap:14px;border:0;border-radius:13px;background:#07335d;color:#fff;font-size:19px;font-weight:750;box-shadow:0 4px 11px #003d6922;transition:background .2s}
+.auth-submit:hover{background:#095086}
+.auth-submit svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.auth-card #loginMessage{position:relative;z-index:1;text-align:left}
+.auth-wave{position:absolute;bottom:0;left:0;right:0;height:56px;background:#e6f2fd;clip-path:polygon(0 34%,9% 32%,22% 49%,39% 72%,52% 80%,66% 58%,84% 32%,100% 52%,100% 100%,0 100%);pointer-events:none}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1180px){.login-layout{grid-template-columns:minmax(0,54%) minmax(345px,46%);padding-left:30px;padding-right:30px}.marketing h1{font-size:clamp(29px,3.15vw,43px);white-space:normal}.marketing p{white-space:normal}.module-chip{flex:1;min-width:0;width:auto;height:83px;font-size:11px;border-radius:12px}.module-chip svg{width:27px;height:27px}.auth-card{padding-left:25px;padding-right:25px}.login-brand img{width:280px}}
+@media(max-width:790px){.real-login .scene{background-position:40% center}.real-login .scene-shade{background:linear-gradient(180deg,#e6f6ff66 0%,#061b2288 46%,#051b25b8 100%)}.login-layout{display:flex;flex-direction:column;gap:28px;align-items:stretch;padding:24px 18px 38px;min-height:100svh}.login-brand{align-self:flex-start}.login-brand img{width:min(70vw,285px)}.marketing{order:2;margin:0;align-self:stretch;padding:0 5px;max-width:none}.marketing h1{font-size:clamp(27px,6.8vw,39px);line-height:1.12}.marketing p{font-size:15px;white-space:normal}.blue-rule{margin-bottom:17px}.module-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.module-chip{padding:6px 3px;width:auto;height:71px;font-size:9px;gap:5px;border-radius:10px}.module-chip svg{width:24px;height:24px}.auth-card{order:1;align-self:center;justify-self:center;margin:0;width:min(100%,480px);border-radius:25px;padding:25px 23px 55px}.auth-lock{width:64px;height:64px;border-radius:19px;margin-bottom:15px}.auth-lock svg{width:35px;height:35px}.auth-card h2{font-size:31px}.auth-subtitle{font-size:13px;margin-bottom:23px}.auth-field{min-height:53px;border-radius:11px}.auth-field input{font-size:15px}.auth-options{font-size:12px}.forgot-link{font-size:12px}.auth-submit{min-height:55px;font-size:16px}.auth-wave{height:36px}}
+@media(max-width:390px){.module-row{grid-template-columns:repeat(5,minmax(0,1fr))}.module-chip{font-size:8px}.login-layout{padding:15px 11px 27px}.auth-card{padding:20px 15px 47px}.auth-options{gap:4px}.remember,.forgot-link{font-size:11px}}
+
 </style>
 </head>
 <body>
-<section id="loginScreen" class="final-login-shell">
- <div class="login-stage" role="region" aria-label="Dream Interiors and Traders administrator sign in">
-  <img class="login-art" src="./login-final.webp" alt="" aria-hidden="true" width="1672" height="941" fetchpriority="high">
-  <form id="loginForm" class="art-login-form" autocomplete="on">
-   <div class="mobile-login-heading"><img src="./brand-logo.png" alt="Dream Interiors &amp; Traders logo"><div class="mobile-lock" aria-hidden="true">♙</div><h1>Admin Login</h1><p>Access your Dream Interiors &amp; Traders dashboard</p></div>
-   <label class="art-field-label art-email-label" for="email">Email address</label>
-   <input id="email" class="art-field art-email" name="email" type="email" autocomplete="username" required aria-label="Email address" placeholder="Email address">
-   <label class="art-field-label art-password-label" for="password">Password</label>
-   <input id="password" class="art-field art-password" name="password" type="password" autocomplete="current-password" required aria-label="Password" placeholder="Password">
-   <button class="art-eye" type="button" id="togglePassword" aria-label="Show password" title="Show password">◉</button>
-   <label class="art-remember"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
-   <button id="forgotPassword" class="art-forgot" type="button" aria-label="Forgot password?">Forgot password?</button>
-   <button id="loginBtn" class="art-submit" type="submit"><span>Sign In</span></button>
-   <div id="loginMessage" class="art-message" role="alert" aria-live="polite"></div>
-  </form>
- </div>
+<section id="loginScreen" class="real-login">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="scene-shade" aria-hidden="true"></div>
+  <div class="login-layout">
+    <header class="login-brand">
+      <img src="./brand-logo.png" alt="Dream Interiors &amp; Traders — official logo" width="600" height="240">
+    </header>
+    <div class="marketing">
+      <h1>Dream Interiors &amp; Traders</h1>
+      <p>Project, Enquiry and Business Management</p>
+      <div class="blue-rule" aria-hidden="true"></div>
+      <div class="module-row" aria-label="Business management areas">
+        <div class="module-chip"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="m5 9 11 9L27 9"/></svg><span>Enquiries</span></div>
+        <div class="module-chip" title="Future module"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10 16 3Zm-13 13 13 7 13-7M3 22l13 7 13-7"/></svg><span>Projects</span></div>
+        <div class="module-chip" title="Future module"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h14l5 5v21H7z M21 3v6h5M11 15h11M11 20h11M11 25h7"/></svg><span>Quotations</span></div>
+        <div class="module-chip" title="Future module"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="3"/><path d="M3 13h26M8 21h6"/></svg><span>Payments</span></div>
+        <div class="module-chip" title="Future module"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="5" height="10" rx="1"/><rect x="14" y="11" width="5" height="17" rx="1"/><rect x="24" y="4" width="5" height="24" rx="1"/></svg><span>Reports</span></div>
+      </div>
+    </div>
+    <main class="auth-card">
+      <div class="auth-lock" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="15" rx="3"/><path d="M11 14V9a5 5 0 0 1 10 0v5"/><path d="M16 20v4"/></svg></div>
+      <h2>Admin Login</h2>
+      <p class="auth-subtitle">Access your Dream Interiors &amp; Traders dashboard</p>
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label class="visually-hidden" for="email">Email address</label>
+        <div class="auth-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          <input type="email" id="email" name="email" autocomplete="username" required placeholder="Email address" spellcheck="false">
+        </div>
+        <label class="visually-hidden" for="password">Password</label>
+        <div class="auth-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="12" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="Password">
+          <button type="button" class="eye-toggle" id="togglePassword" aria-label="Show password" title="Show or hide password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3 21 21"/></svg></button>
+        </div>
+        <div class="auth-options"><label class="remember"><input type="checkbox" id="rememberMe"> Remember me</label><button type="button" id="forgotPassword" class="forgot-link">Forgot password?</button></div>
+        <button type="submit" id="loginBtn" class="auth-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13m-5-5 5 5-5 5M15 3h5v18h-5"/></svg><span>Sign In</span></button>
+      </form>
+      <div id="loginMessage" role="alert" aria-live="polite"></div>
+      <div class="auth-wave" aria-hidden="true"></div>
+    </main>
+  </div>
 </section>
 <section id="dashboardScreen" class="dashboard hidden">
  <aside class="sidebar"><div class="side-brand"><img class="brand-logo" src="./brand-logo.png" alt="Dream Interiors &amp; Traders — official logo" width="600" height="240"></div><div class="nav-active">▦ &nbsp; Customer enquiries</div><div class="side-bottom"><div id="signedInEmail"></div><button class="secondary" id="logoutBtn" type="button">Log out</button></div></aside>
@@ -111,8 +132,8 @@
     // Backwards compatibility on the developer's already configured browser.
     try{const saved=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return validConfig(saved)?saved:fixed}catch{return fixed}
   };
-  const saveSession=s=>{session=s;if(s)sessionStorage.setItem(SESSION_KEY,JSON.stringify(s));else sessionStorage.removeItem(SESSION_KEY)};
-  const getSession=()=>{try{return JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch{return null}};
+  const saveSession=s=>{session=s;if(s){const remember=$('rememberMe')?.checked;const store=remember?localStorage:sessionStorage;const other=remember?sessionStorage:localStorage;store.setItem(SESSION_KEY,JSON.stringify(s));other.removeItem(SESSION_KEY)}else{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY)}};
+  const getSession=()=>{try{const permanent=localStorage.getItem(SESSION_KEY);if(permanent){$('rememberMe').checked=true;return JSON.parse(permanent)}return JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch{return null}};
   const normalizeUrl=u=>String(u||'').trim().replace(/\/+$/,'');
   function validConfig(c){try{const u=new URL(normalizeUrl(c.url));return u.protocol==='https:'&&(/(^|\.)supabase\.co$/.test(u.hostname)||u.hostname==='localhost')&&/^sb_publishable_[\w-]+$/.test(c.key||'')}catch{return false}}
   function message(place,msg,ok=false){const el=$(place);el.className=msg?(ok?'success':'error'):'';el.textContent=msg||''}
@@ -138,7 +159,7 @@
     const status=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Change status for '+(r.name||'enquiry'));const current=r.status||'New';const names=STATUS_OPTIONS.includes(current)?STATUS_OPTIONS:[current,...STATUS_OPTIONS];for(const name of names){const opt=document.createElement('option');opt.value=name;opt.textContent=name;if(name===current)opt.selected=true;select.appendChild(opt)}select.addEventListener('change',async()=>{const next=select.value;select.disabled=true;message('dashboardMessage','');try{await authorizedFetch('/rest/v1/customer_enquiries?id=eq.'+encodeURIComponent(r.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:next})});r.status=next;updateStats();message('dashboardMessage','Status updated successfully.',true)}catch(e){select.value=current;message('dashboardMessage','Could not update status: '+e.message)}finally{select.disabled=false}});status.appendChild(select);tr.appendChild(status);target.appendChild(tr)} }
   async function loadData(){if(loading)return;loading=true;$('refreshBtn').disabled=true;message('dashboardMessage','');try{const result=await authorizedFetch('/rest/v1/customer_enquiries?select=id,created_at,name,mobile,email,location,service,message,source,page,status&order=created_at.desc&limit=1000');if(!Array.isArray(result))throw new Error('Unexpected response from Supabase.');rows=result;updateStats();render()}catch(e){message('dashboardMessage','Unable to load enquiries: '+e.message+(e.status===403?' (Check table API exposure and RLS permissions.)':''));if(e.status===401){saveSession(null);showLogin()}}finally{loading=false;$('refreshBtn').disabled=false}}
   $('togglePassword').addEventListener('click',()=>{const el=$('password');el.type=el.type==='password'?'text':'password';$('togglePassword').setAttribute('aria-label',el.type==='password'?'Show password':'Hide password');});
-  $('forgotPassword').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){message('loginMessage','Enter your email address first to request a password reset.');$('email').focus();return}try{const c=config();await fetchJson(c.url+'/auth/v1/recover',{method:'POST',headers:publicHeaders(),body:JSON.stringify({email})});message('loginMessage','If this email is registered, a password reset email will be sent. Follow the instructions in that email.',true)}catch(e){message('loginMessage','Password reset could not be requested: '+e.message)}});
+  $('forgotPassword').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){message('loginMessage','Enter your email address first to request a password reset.');$('email').focus();return}try{const c=config();await fetchJson(c.url+'/auth/v1/recover',{method:'POST',headers:publicHeaders(),body:JSON.stringify({email})});message('loginMessage','If this email is registered, password reset instructions will be emailed. The redirect destination must be configured in Supabase Auth.',true)}catch(e){message('loginMessage','Could not request a password reset: '+e.message)}});
   $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;message('loginMessage','');try{const c=config();const result=await fetchJson(c.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:publicHeaders(),body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});saveSession(result);showDashboard();await loadData()}catch(err){message('loginMessage',err.message)}finally{$('loginBtn').disabled=false}});
   $('logoutBtn').addEventListener('click',async()=>{const old=session;saveSession(null);showLogin();try{if(old?.access_token){const c=config();await fetch(c.url+'/auth/v1/logout',{method:'POST',headers:{...publicHeaders(),Authorization:'Bearer '+old.access_token}})}}catch{}});
   $('refreshBtn').addEventListener('click',loadData);$('search').addEventListener('input',render);$('filterStatus').addEventListener('change',render);
