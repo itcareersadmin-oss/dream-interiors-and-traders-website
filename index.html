@@ -1785,4 +1785,48 @@ main>section.sec:not(.hero) :is(.n-num,.n-dot),.page :is(.n-num,.n-dot){text-sha
 @media(max-width:700px){#telangana .mapc{max-width:100%!important}#telangana .mapglass img{max-height:none!important}}
 /* Footer original surface and color layout maintained; only eliminate old text glow. */
 </style>
+<style id="dit-v11-restore-full-width">
+/* V11 — RESTORE ORIGINAL PAGE-WIDE CONTENT GEOMETRY ONLY.
+   The V9 max-width:1220px override unexpectedly narrowed every section.
+   Restore the original .wrap across the full viewport; do NOT alter hero,
+   original images, logo, content, scripts, or aqua/no-glow treatment. */
+@media (min-width:901px){
+  #services > .wrap,#why > .wrap,#process > .wrap,#projects > .wrap,
+  #reviews > .wrap,#telangana > .wrap,#faq > .wrap,#locations > .wrap{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  /* Keep original left alignment; avoid V8's excessively wide photo cards. */
+  #services .n-svc{
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:repeat(3,minmax(0,300px))!important;
+    justify-content:space-between!important;
+    gap:clamp(18px,2vw,32px)!important;
+  }
+  /* The original Projects preview was two compact image thumbnails. */
+  #projects .projs{
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:repeat(2,minmax(0,250px))!important;
+    justify-content:start!important;
+    gap:24px!important;
+  }
+}
+/* At tablet widths revert to the original fluid section container instead of a centered fixed block. */
+@media(max-width:900px){
+  #services > .wrap,#why > .wrap,#process > .wrap,#projects > .wrap,
+  #reviews > .wrap,#telangana > .wrap,#faq > .wrap,#locations > .wrap{
+    max-width:none!important;width:100%!important;
+  }
+}
+/* Restore original arrangement on desktop without introducing oversized numbered columns. */
+@media(min-width:901px){
+  #why .n-why{width:100%!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #reviews .n-rvs{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #locations .locs{width:100%!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+</style>
 </body></html>
