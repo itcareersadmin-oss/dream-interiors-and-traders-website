@@ -1585,61 +1585,165 @@ dialog{width:min(92vw,420px)!important;padding:1.3em 1.4em!important}dialog h3{f
  .hero .copy .btn,.hdbtn,.hero .fi .fic {transition:none!important;}
 }
 </style>
-<style id="dit-architectural-pearl-theme">
-/* Architectural Pearl preview — surface-only CSS. No image, logo, text, JS, form or analytics edits. */
-:root{--dit-pearl:#f0f3f7;--dit-silver:#e5ebf2;--dit-stone:#d9e2ec;--dit-ink:#172b41;--dit-text:#455468;--dit-hairline:rgba(35,65,92,.11);--dit-card:#fff}
-/* The original full-bleed villa hero and its five-icon bottom strip are excluded intentionally. */
-main>.sec{position:relative;isolation:isolate;color:var(--dit-ink);text-shadow:none;background:var(--dit-pearl);border-top:1px solid var(--dit-hairline)}
-main>#services,main>#process,main>#projects,main>#telangana,main>#locations{background:var(--dit-pearl)}
-main>#why,main>#upvc,main>#reviews,main>#faq{background:var(--dit-silver)}
-main>.sec .wrap{position:relative;z-index:1}
-main>.sec h2,main>.sec h3,main>.sec h4,main>.sec .n-uh,main>.sec .n-ut{color:var(--dit-ink)!important;text-shadow:none!important}
-main>.sec p:not(.eb):not(.n-st),main>.sec .sub2,main>.sec li,main>.sec blockquote,main>.sec .n-ud,main>.sec .n-us{color:var(--dit-text)!important;text-shadow:none!important}
-/* Preserve the bright-gold brand accent; its text is strengthened by weight, not recolored. */
-main>.sec .eb,main>.sec .n-st,main>.sec .n-num{color:var(--o)!important;text-shadow:0 1px 0 rgba(20,35,53,.28)!important;font-weight:700}
-main>.sec .n-more{color:#9b7300!important;text-shadow:none!important}
-/* Clean white floating cards, restrained separation, no heavy glass panels. */
-main>.sec .card,main>.sec .step,main>.sec .n-w,main>.sec .n-rv,main>.sec .fq,main>.sec .n-uc,main>.sec .lc{background:var(--dit-card)!important;border:1px solid var(--dit-hairline)!important;border-radius:16px;box-shadow:0 6px 22px rgba(32,61,89,.075)!important;color:var(--dit-ink)!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-main>.sec .n-w,main>.sec .n-rv{padding:clamp(16px,2vw,28px)}
-main>.sec .card h3,main>.sec .step h3,main>.sec .n-w h3,main>.sec .n-rv b,main>.sec .fq summary,main>.sec .lc h3{color:var(--dit-ink)!important;text-shadow:none!important}
-main>.sec .n-sc{box-shadow:0 7px 23px rgba(25,51,75,.12);border:1px solid rgba(255,255,255,.55);transition:transform .24s ease,box-shadow .24s ease}
-/* Photo captions retain their original white-on-photograph appearance. */
-main>.sec .n-sc .n-sct h3,main>.sec .n-sc .n-sct p{color:#fff!important;text-shadow:0 1px 7px rgba(0,0,0,.68)!important}
-main>.sec .pc,main>.sec .pj-card{box-shadow:0 8px 25px rgba(21,46,70,.12)!important}
-main>.sec .chips span{background:rgba(255,255,255,.8)!important;border:1px solid var(--dit-hairline)!important;color:var(--dit-ink)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-main>.sec .n-tl{position:relative}
-main>.sec .n-tl::before{border-color:rgba(51,88,121,.2)!important}
-main>.sec .n-tl h3,main>.sec .n-ck li,main>.sec .n-who b{color:var(--dit-ink)!important}
-main>.sec .ri{background:rgba(255,194,14,.10)}
-main>.sec .fq{overflow:hidden}
-main>.sec .fq p,main>.sec .fq summary{color:var(--dit-text)!important}
-main>.sec .fq summary{color:var(--dit-ink)!important}
-main>.sec .lc .tx{color:var(--dit-text)!important}
-main>.sec .mapc{box-shadow:0 8px 25px rgba(25,51,75,.10)}
-/* Page views, opened by About / Services / Process / Projects / Contact in the existing navigation. */
-.pg{background:var(--dit-pearl)!important;color:var(--dit-ink)!important;text-shadow:none!important}
-.pg .ab-top,.pg .pg-intro,.pg .ab-sec,.pg .ab-cream,.pg .pg-steps,.pg .pg-b,.pg .pg-end{background:transparent!important;color:var(--dit-ink)!important;text-shadow:none!important}
-.pg .ab-top h1,.pg h1,.pg h2,.pg h3,.pg h4,.pg .sv3-i h3{color:var(--dit-ink)!important;text-shadow:none!important}
-.pg p:not(.ab-lab),.pg .ab-p,.pg .pj-p,.pg .ct-t,.pg .ct-l li,.pg .pg-s p,.pg .pg-intro p{color:var(--dit-text)!important;text-shadow:none!important}
-.pg .ab-sec,.pg .ab-cream,.pg .pg-intro,.pg .pg-b,.pg .ab-pi,.pg .pg-s{border-color:var(--dit-hairline)!important}
-.pg .ab-lab,.pg .pg-n,.pg .sv3-n,.pg .ct-h{color:var(--o)!important}
-#pg-about,#pg-process,#pg-projects{background:var(--dit-pearl)!important}
-#pg-services,#pg-contact{background:var(--dit-silver)!important}
-/* Alternate pearl/silver only within actual content; no dark stripes. */
-.pg>.ab-sec:nth-of-type(even),.pg>.ab-cream:nth-of-type(even){background:rgba(255,255,255,.28)!important}
-.pg .sv3-i,.pg .ab-pi,.pg .pj-card,.pg .pj-fold,.pg .pg-s{border-color:var(--dit-hairline)!important}
-.pg .sv3-i{padding:.75em 1em;background:rgba(255,255,255,.7);border:1px solid var(--dit-hairline);border-radius:12px}
-.pg .pj-card{background:#fff!important;color:var(--dit-ink)!important;box-shadow:0 6px 22px rgba(32,61,89,.10)!important}
-.pg .pj-card h3,.pg .pj-card p{color:var(--dit-ink)!important}
-.pg .pj-card .pj-chip{color:var(--dit-ink)!important}
-/* Contact: retain the real fields and save flow, only lighten the visible inputs. */
-#pg-contact .ct-f{background:rgba(255,255,255,.72);border:1px solid var(--dit-hairline);border-radius:18px;padding:clamp(18px,2.5vw,32px);box-shadow:0 7px 22px rgba(32,61,89,.07)}
-#pg-contact .ct-f label{color:var(--dit-text)!important}
-#pg-contact .ct-f input,#pg-contact .ct-f select,#pg-contact .ct-f textarea{background:#fff!important;color:var(--dit-ink)!important;border:1px solid rgba(40,67,90,.25)!important}
-#pg-contact .ct-f input::placeholder,#pg-contact .ct-f textarea::placeholder{color:#69798a}
-#pg-contact .ct-a{color:#936e00!important}
-/* Keep existing buttons, logo, image, navbar, hero, footer and modal styles unchanged. */
-@media (hover:hover){main>.sec .n-sc:hover,main>.sec .card:hover,main>.sec .n-rv:hover,.pg .pj-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(32,61,89,.13)!important}}
-@media (prefers-reduced-motion:reduce){main>.sec .n-sc,main>.sec .card,main>.sec .n-rv,.pg .pj-card{transition:none!important}}
+<style id="dit-architectural-pearl-contrast-v3">
+/* DIT Architectural Pearl v3: scoped to light content only. Hero/header/icons/footer untouched. */
+:root{--pearl-a:#f0f3f7;--pearl-b:#e5ebf2;--pearl-ink:#162c44;--pearl-body:#43576d;--pearl-line:rgba(36,70,102,.13);--pearl-link:#075d98}
+/* Hero and its original five-icon service strip are deliberately outside these selectors. */
+main > section.sec{position:relative;isolation:isolate;background:var(--pearl-a)!important;color:var(--pearl-ink)!important;text-shadow:none!important;border-top:1px solid var(--pearl-line)}
+main > #why,main > #upvc,main > #reviews,main > #faq{background:var(--pearl-b)!important}
+main > section.sec .wrap{position:relative;z-index:1}
+main > section.sec h2,main > section.sec h3,main > section.sec h4,
+main > section.sec .n-uh,main > section.sec .n-ut{color:var(--pearl-ink)!important;text-shadow:none!important}
+main > section.sec p,main > section.sec li,main > section.sec blockquote,
+main > section.sec .sub2,main > section.sec .n-ud,main > section.sec .n-us{color:var(--pearl-body)!important;text-shadow:none!important}
+/* Small gold labels retain their brand identity; dark underline adds clarity on pale backgrounds. */
+main > section.sec .eb{color:#9b7100!important;letter-spacing:.11em;text-shadow:none!important;font-weight:750}
+main > section.sec .n-more{color:#806000!important;text-shadow:none!important;text-underline-offset:4px}
+main > section.sec .n-more:hover{color:var(--pearl-link)!important}
+/* Service photos: keep original pictures, darken only lower caption region. */
+#services .n-sc{border:1px solid rgba(255,255,255,.9);border-radius:18px;overflow:hidden;background:#e4eaf0;box-shadow:0 12px 30px rgba(24,49,78,.15);transition:transform .2s ease,box-shadow .2s ease}
+#services .n-sc::after{background:linear-gradient(180deg,transparent 12%,rgba(3,12,25,.10) 35%,rgba(3,12,25,.90) 100%)!important}
+#services .n-sct{position:relative;z-index:1;padding:clamp(18px,2.2vw,30px)}
+#services .n-sc .n-sct h3{color:#fff!important;text-shadow:0 2px 9px rgba(0,0,0,.75)!important}
+#services .n-sc .n-sct p{color:#f5f8fc!important;text-shadow:0 2px 7px rgba(0,0,0,.85)!important}
+/* Premium floating cards with readable type */
+#why .n-w,#reviews .n-rv,#upvc .n-uc,#faq .fq,#locations .lc{
+ background:#fff!important;color:var(--pearl-ink)!important;border:1px solid var(--pearl-line)!important;
+ border-radius:17px;box-shadow:0 10px 26px rgba(22,50,80,.085)!important;text-shadow:none!important}
+#why .n-w{padding:clamp(16px,1.8vw,25px)}
+#why .n-w h3,#reviews .n-rv b,#upvc .n-uc h3,#faq summary,#locations .lc h3{color:var(--pearl-ink)!important;text-shadow:none!important}
+#why .n-w p,#reviews .n-rv blockquote,#upvc .n-uc p,#faq .fq p{color:var(--pearl-body)!important;text-shadow:none!important}
+#why .n-num{background:var(--o)!important;color:#112b43!important;text-shadow:none!important}
+#reviews .n-st,#reviews .n-who small{color:#9b7100!important;text-shadow:none!important}
+#process .n-tl{text-shadow:none!important}
+#process .n-tl h3{color:var(--pearl-ink)!important}
+#process .n-tl p{color:var(--pearl-body)!important}
+#process .n-tl::before{background:linear-gradient(90deg,rgba(255,194,14,.95),rgba(38,101,154,.25))!important}
+#upvc .n-ck li,#upvc .n-uh,#upvc .n-ut{color:var(--pearl-ink)!important}
+/* Homepage project cards: photographic top, white caption area with navy text. */
+#projects .pc{background:#fff!important;border:1px solid var(--pearl-line)!important;border-radius:19px!important;overflow:hidden;box-shadow:0 12px 30px rgba(24,49,78,.13)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#projects .pc img{display:block;width:100%;object-fit:cover}
+#projects .pc .pi{background:#fff!important;padding:16px 20px!important}
+#projects .pc .pi h3,#projects .pc .pi p{color:var(--pearl-ink)!important;text-shadow:none!important}
+/* Subpage surfaces: navy typography, silver/pearl continuity, no brown blocks. */
+.pg{background:var(--pearl-a)!important;color:var(--pearl-ink)!important;text-shadow:none!important}
+#pg-services,#pg-contact{background:var(--pearl-b)!important}
+.pg .ab-top,.pg .pg-intro,.pg .ab-sec,.pg .ab-cream,.pg .pg-steps,.pg .pg-b,.pg .pg-end{background:transparent!important;color:var(--pearl-ink)!important;text-shadow:none!important;border-color:var(--pearl-line)!important}
+.pg h1,.pg h2,.pg h3,.pg h4,.pg .ab-top h1{color:var(--pearl-ink)!important;text-shadow:none!important}
+.pg p,.pg li,.pg .ab-p,.pg .ct-t,.pg .pj-p,.pg .pg-intro p,.pg .pg-s p{color:var(--pearl-body)!important;text-shadow:none!important}
+.pg .ab-lab,.pg .pg-n,.pg .sv3-n,.pg .ct-h{color:#9b7100!important;text-shadow:none!important;font-weight:700}
+.pg .ab-cream{background:rgba(255,255,255,.52)!important;border:1px solid var(--pearl-line)!important;border-radius:18px!important}
+.pg .ab-sec,.pg .pg-intro{border-color:var(--pearl-line)!important}
+.pg .sv3-i,.pg .ab-pi,.pg .pg-s{background:#fff!important;color:var(--pearl-ink)!important;border:1px solid var(--pearl-line)!important;border-radius:13px;box-shadow:0 6px 18px rgba(22,50,80,.055)!important}
+.pg .sv3-i{padding:13px 18px!important}
+/* Filters previously inherited white-on-dark and disappeared on silver backgrounds. */
+#pg-projects .pj-chips{display:flex;flex-wrap:wrap;gap:10px}
+#pg-projects .pj-chip{background:#fff!important;color:var(--pearl-ink)!important;border:1px solid rgba(34,65,93,.22)!important;text-shadow:none!important;font-weight:600;box-shadow:0 3px 10px rgba(19,46,75,.05);border-radius:9px}
+#pg-projects .pj-chip.on{background:var(--o)!important;border-color:var(--o)!important;color:#152b42!important}
+#pg-projects .pj-chip:focus-visible{outline:2px solid #096bb1;outline-offset:3px}
+/* Gallery cards get visually finished white surfaces. No photos/text changed. */
+#pg-projects .pj-card{background:#fff!important;border:1px solid var(--pearl-line)!important;border-radius:16px!important;overflow:hidden;padding:0 0 17px!important;box-shadow:0 10px 26px rgba(22,50,80,.105)!important;text-shadow:none!important;transition:transform .2s ease,box-shadow .2s ease}
+#pg-projects .pj-card img{width:100%;border-radius:0!important;aspect-ratio:16/10!important;object-fit:cover}
+#pg-projects .pj-card h3{margin:13px 16px 4px!important;color:var(--pearl-ink)!important;text-shadow:none!important}
+#pg-projects .pj-card p,#pg-projects .pj-card .pj-t{margin:0 16px!important;color:var(--pearl-body)!important;text-shadow:none!important}
+#pg-projects .pj-bd{color:#fff!important;background:rgba(13,33,53,.88)!important}
+#pg-projects .pj-empty{color:var(--pearl-body)!important}
+/* Contact page, forms and content remain original. Presentation only. */
+#pg-contact .ct-g{gap:clamp(24px,3vw,52px)}
+#pg-contact .ct-f{padding:clamp(18px,2.2vw,30px)!important;background:rgba(255,255,255,.9)!important;border:1px solid var(--pearl-line)!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(22,50,80,.075)!important}
+#pg-contact .ct-f label,#pg-contact .ct-l b{color:var(--pearl-ink)!important;text-shadow:none!important}
+#pg-contact .ct-f input,#pg-contact .ct-f select,#pg-contact .ct-f textarea{color:var(--pearl-ink)!important;background:#fff!important;border:1px solid #c7d1dd!important;box-shadow:none!important}
+#pg-contact .ct-f input:focus,#pg-contact .ct-f select:focus,#pg-contact .ct-f textarea:focus{outline:2px solid rgba(16,102,162,.38);outline-offset:1px}
+#pg-contact .ct-a,#pg-contact .ct-t a{color:var(--pearl-link)!important;text-shadow:none!important}
+#pg-contact .ct-d li,#pg-contact .ct-l li{color:var(--pearl-body)!important}
+/* Hover effects are intentionally restrained and don't alter originals. */
+@media(hover:hover){#services .n-sc:hover,#projects .pc:hover,#pg-projects .pj-card:hover,#why .n-w:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(22,50,80,.15)!important}}
+@media(prefers-reduced-motion:reduce){#services .n-sc,#pg-projects .pj-card{transition:none!important}}
+
+</style>
+
+<style id="dit-pearl-v4-colors">
+
+/* DIT PEARL V4: 60/30/10 visual hierarchy; strictly scoped to content sections + subpages.
+   Hero, five-icon strip, logo, header, footer, media URLs, JS and forms behavior unchanged. */
+:root {
+  --dit-bg-main:#F0F3F7;       /* 60% family: pearl white */
+  --dit-bg-alt:#E5EBF2;        /* 30% family: silver mist */
+  --dit-bg-card:#FFFFFF;
+  --dit-ink:#142B45;           /* typographic blue */
+  --dit-muted:#43566C;
+  --dit-line:rgba(31,66,101,.14);
+  --dit-shadow:0 9px 26px rgba(18,47,80,.09);
+  --dit-yellow:#FFC20E;        /* original brand yellow */
+  --dit-link:#075D98;
+}
+/* Alternating pearl/silver background with consistent accessible typography */
+main > section.sec {background:var(--dit-bg-main)!important;color:var(--dit-ink)!important;border-top:1px solid var(--dit-line)!important}
+main > #why,main > #upvc,main > #reviews,main > #faq,main > #locations {background:var(--dit-bg-alt)!important}
+main > section.sec :is(h2,h3,h4,summary,strong,b) {color:var(--dit-ink);text-shadow:none}
+main > section.sec :is(.sub2,.n-ud,.n-us,blockquote,.n-who,.lc p) {color:var(--dit-muted)!important;text-shadow:none!important}
+main > section.sec .eb {color:#926B00!important;letter-spacing:.13em}
+main > section.sec .n-more {color:#795900!important;text-decoration-thickness:1px;text-underline-offset:4px}
+main > section.sec .n-more:hover {color:var(--dit-link)!important}
+/* Services: keep photographs unfiltered and show readable content beneath them on white.
+   No dark navy border, black wash, or shadow cast on the photographs. */
+#services .n-svc {align-items:stretch}
+#services .n-sc {display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important;background:var(--dit-bg-card)!important;border:1px solid var(--dit-line)!important;box-shadow:var(--dit-shadow)!important;border-radius:18px!important;overflow:hidden!important;isolation:isolate}
+#services .n-sc::after {display:none!important;content:none!important}
+#services .n-sc img {position:relative!important;inset:auto!important;z-index:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important;filter:none!important;opacity:1!important;border-radius:0!important}
+#services .n-sc .n-sct {position:relative!important;z-index:1!important;flex:1!important;padding:19px 21px 22px!important;background:#fff!important;text-shadow:none!important}
+#services .n-sc .n-sct h3 {color:var(--dit-ink)!important;text-shadow:none!important;margin:0 0 8px!important}
+#services .n-sc .n-sct p {color:var(--dit-muted)!important;text-shadow:none!important;margin:0!important;line-height:1.6}
+/* Surface system: white elevated cards on light silver fields */
+#why .n-w,#reviews .n-rv,#upvc .n-uc,#faq .fq,#locations .lc{background:#fff!important;border:1px solid var(--dit-line)!important;color:var(--dit-ink)!important;box-shadow:var(--dit-shadow)!important;border-radius:17px!important}
+#why .n-w h3,#upvc .n-uc h3,#locations .lc h3,#reviews .n-rv b,#faq .fq summary {color:var(--dit-ink)!important;text-shadow:none!important}
+#why .n-w p,#upvc .n-uc p,#reviews .n-rv blockquote,#faq .fq p{color:var(--dit-muted)!important;text-shadow:none!important}
+#why .n-num{background:var(--dit-yellow)!important;color:#142B45!important}
+#process .n-tl :is(h3,b){color:var(--dit-ink)!important;text-shadow:none!important}
+#process .n-tl p{color:var(--dit-muted)!important;text-shadow:none!important}
+/* Homepage projects — natural photography, white caption region and dark navy headings */
+#projects .pc{background:#fff!important;border:1px solid var(--dit-line)!important;border-radius:18px!important;box-shadow:var(--dit-shadow)!important;overflow:hidden!important}
+#projects .pc img{filter:none!important;opacity:1!important;display:block!important;object-fit:cover!important}
+#projects .pc .pi{background:#fff!important;padding:17px 20px!important}
+#projects .pc .pi h3,#projects .pc .pi p{color:var(--dit-ink)!important;text-shadow:none!important}
+/* Telangana: restore separation from pearl background without imposing navy overlay on map.
+   Map is an existing raster WEBP; district labels/borders cannot be recolored independently in CSS. */
+#telangana .mapc.mapimg{background:#d8e2ec!important;border:1px solid rgba(31,66,101,.17)!important;box-shadow:0 14px 35px rgba(19,45,75,.12)!important;border-radius:21px!important;padding:18px!important;max-width:560px!important}
+#telangana .mapc .mapt {color:var(--dit-ink)!important;text-shadow:none!important;letter-spacing:.14em!important}
+#telangana .mapglass{background:transparent!important;box-shadow:none!important}
+#telangana .mapglass .mapgl{opacity:0!important}
+#telangana .mapglass img {display:block;max-width:100%;width:100%;height:auto;filter:brightness(.83) contrast(1.22)!important;opacity:1!important}
+#telangana .chips span {color:var(--dit-ink)!important;background:#fff!important;border:1px solid var(--dit-line)!important;text-shadow:none!important}
+/* FAQ & locations: clear text, clean dividers */
+#faq .fq,#locations .lc{color:var(--dit-ink)!important}
+#faq summary,#faq .fq p,#locations .lc p {text-shadow:none!important}
+/* Secondary pages: six-view common typography and 60/30/10 section split */
+.pg{background:var(--dit-bg-main)!important;color:var(--dit-ink)!important}
+#pg-services,#pg-contact{background:var(--dit-bg-alt)!important}
+.pg :is(.ab-top,.pg-intro,.ab-sec,.pg-steps,.pg-end){border-color:var(--dit-line)!important}
+.pg :is(h1,h2,h3,h4){color:var(--dit-ink)!important;text-shadow:none!important}
+.pg :is(p,li,.ab-p,.pj-p,.ct-t){color:var(--dit-muted)!important;text-shadow:none!important}
+.pg :is(.ab-lab,.sv3-n,.pg-n){color:#916900!important;text-shadow:none!important}
+.pg :is(.sv3-i,.ab-pi,.pg-s){background:#fff!important;color:var(--dit-ink)!important;border:1px solid var(--dit-line)!important;box-shadow:0 5px 18px rgba(18,47,80,.055)!important}
+#pg-about .ab-cream{background:rgba(255,255,255,.68)!important;border:1px solid var(--dit-line)!important;box-shadow:0 6px 22px rgba(18,47,80,.045)!important}
+/* Gallery filters are always legible (including selected and inactive states). */
+#pg-projects .pj-chip{background:#fff!important;color:var(--dit-ink)!important;border:1px solid #c7d2df!important;text-shadow:none!important;box-shadow:0 3px 12px rgba(18,47,80,.045)!important}
+#pg-projects .pj-chip.on{background:var(--dit-yellow)!important;border-color:var(--dit-yellow)!important;color:#102740!important}
+#pg-projects .pj-card{background:#fff!important;color:var(--dit-ink)!important;border:1px solid var(--dit-line)!important;box-shadow:var(--dit-shadow)!important;border-radius:16px!important;overflow:hidden!important}
+#pg-projects .pj-card img{filter:none!important;opacity:1!important}
+#pg-projects .pj-card h3{color:var(--dit-ink)!important;text-shadow:none!important}
+#pg-projects .pj-card p{color:var(--dit-muted)!important;text-shadow:none!important}
+/* Contact: contrast, clear inputs and link colors; no validation/Turnstile JS changes */
+#pg-contact .ct-h{color:#916900!important;text-shadow:none!important}
+#pg-contact :is(.ct-t,.ct-l,.ct-l li,.ct-d li){color:var(--dit-muted)!important;text-shadow:none!important}
+#pg-contact :is(.ct-l b,.ct-t b,.ct-f label){color:var(--dit-ink)!important;text-shadow:none!important}
+#pg-contact :is(.ct-a,.ct-t a){color:var(--dit-link)!important;text-shadow:none!important}
+#pg-contact .ct-f{background:#fff!important;border:1px solid var(--dit-line)!important;box-shadow:var(--dit-shadow)!important;border-radius:17px!important}
+#pg-contact .ct-f :is(input,select,textarea){background:#fff!important;color:var(--dit-ink)!important;border:1px solid #bfccd9!important;text-shadow:none!important}
+#pg-contact .ct-f :is(input,select,textarea):focus-visible{outline:2px solid #0A6AA8!important;outline-offset:2px!important}
+/* Genuine premium depth only on hover: no permanent dark backplates. */
+@media(hover:hover){#services .n-sc:hover,#projects .pc:hover,#pg-projects .pj-card:hover{transform:translateY(-3px)!important;box-shadow:0 16px 34px rgba(18,47,80,.14)!important}}
+@media(prefers-reduced-motion:reduce){#services .n-sc,#projects .pc,#pg-projects .pj-card{transition:none!important}}
+
 </style>
 </body></html>
